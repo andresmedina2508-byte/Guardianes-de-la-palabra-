@@ -687,40 +687,157 @@ header .text-xs{
     }
     #apartado-inicio .grid{grid-template-columns:1fr!important;}
 
-    /* MISIONES: las tarjetas pasan a una columna para que el texto y
-       el botón ENTRENAR sean cómodos de leer/tocar. */
+   /* MISIONES: diseño ordenado para celular */
+
+#apartado-misiones{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:14px!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+}
+
+/* Paneles de Misiones */
+#apartado-misiones > div:first-child,
+#apartado-misiones > div:last-child{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    display:block!important;
+}
+
+/* Lista de misiones */
+#st-misiones-container{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:12px!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin-top:12px!important;
+}
+
+/* Tarjeta individual */
+#st-misiones-container .mision-card-gp{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+
+    display:flex!important;
+    flex-direction:column!important;
+
+    padding:15px!important;
+    margin:0!important;
+
+    border-radius:16px!important;
+    overflow:hidden!important;
+}
+
+/* Parte superior de la misión */
+#st-misiones-container .mision-card-gp > div:first-child{
+    display:flex!important;
+    justify-content:space-between!important;
+    align-items:flex-start!important;
+    gap:10px!important;
+    width:100%!important;
+}
+
+/* Título */
+#st-misiones-container .mision-card-gp h4{
+    font-size:.9rem!important;
+    line-height:1.35!important;
+    margin:0 0 5px 0!important;
+    overflow-wrap:anywhere!important;
+}
+
+/* Descripción */
+#st-misiones-container .mision-card-gp p{
+    font-size:.7rem!important;
+    line-height:1.4!important;
+    margin:0!important;
+    overflow-wrap:anywhere!important;
+}
+
+/* Dificultad */
+#st-misiones-container .mision-card-gp > div:first-child > span{
+    flex-shrink:0!important;
+    white-space:nowrap!important;
+}
+
+/* Recompensa */
+#st-misiones-container .mision-reward{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:8px!important;
+
+    width:100%!important;
+    max-width:100%!important;
+
+    margin-top:5px!important;
+    padding:8px!important;
+
+    box-sizing:border-box!important;
+}
+
+/* XP y monedas */
+#st-misiones-container .mision-reward > span{
+    min-width:0!important;
+    overflow-wrap:anywhere!important;
+}
+
+/* Botón ENTRENAR */
+#st-misiones-container .mision-reward .btn-entrenar{
+    width:auto!important;
+    min-width:115px!important;
+    min-height:42px!important;
+
+    flex:0 0 auto!important;
+
+    padding:9px 13px!important;
+
+    white-space:nowrap!important;
+    text-align:center!important;
+}
+
+
+/* CELULARES PEQUEÑOS */
+@media (max-width:380px){
+
     #apartado-misiones{
-        display:flex!important;
-        flex-direction:column!important;
-        gap:12px!important;
-    }
-    #apartado-misiones > div:first-child,
-    #apartado-misiones > div:last-child{
-        order:initial!important;
-        width:100%!important;
-        min-width:0!important;
-        display:block!important;
-    }
-    #apartado-misiones > div:first-child > div{
-        width:100%!important;
-        box-sizing:border-box!important;
-    }
-    #st-misiones-container{
-        display:grid!important;
-        grid-template-columns:1fr!important;
+        padding:10px!important;
         gap:10px!important;
-        width:100%!important;
     }
-    .mision-card-gp{
+
+    #st-misiones-container{
+        gap:9px!important;
+    }
+
+    #st-misiones-container .mision-card-gp{
+        padding:12px!important;
+        border-radius:14px!important;
+    }
+
+    #st-misiones-container .mision-card-gp h4{
+        font-size:.82rem!important;
+    }
+
+    #st-misiones-container .mision-card-gp p{
+        font-size:.66rem!important;
+    }
+
+    #st-misiones-container .mision-reward{
+        flex-direction:column!important;
+        align-items:stretch!important;
+    }
+
+    #st-misiones-container .mision-reward .btn-entrenar{
         width:100%!important;
         min-width:0!important;
-        box-sizing:border-box!important;
-        padding:12px!important;
     }
-    .mision-card-gp .btn-entrenar{
-        min-height:42px!important;
-        width:100%!important;
-    }
+}
 
     /* Pregunta: ocupa todo el ancho sin alterar su diseño */
     #st-exercise-zone{
