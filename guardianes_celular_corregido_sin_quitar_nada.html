@@ -956,8 +956,15 @@ main,
 /* Las misiones se convierten en UNA tarjeta por fila en celular */
 @media (max-width:760px){
 
+    
+    /* Las misiones se convierten en UNA tarjeta por fila en celular */
+@media (max-width:760px){
+
+    /* Contenedor general de Misiones */
     #apartado-misiones{
-        display:block!important;
+        display:flex!important;
+        flex-direction:column!important;
+        gap:14px!important;
         width:100%!important;
         max-width:100%!important;
         min-width:0!important;
@@ -966,16 +973,17 @@ main,
 
     /* El panel que contiene las tarjetas */
     #st-misiones-container{
-        display:grid!important;
-        grid-template-columns:minmax(0,1fr)!important;
+        display:flex!important;
+        flex-direction:column!important;
         width:100%!important;
         max-width:100%!important;
         min-width:0!important;
         gap:12px!important;
         overflow:visible!important;
+        margin-top:12px!important;
     }
 
-    /* Cada misión ocupa solamente el ancho disponible */
+    /* Cada misión ocupa todo el ancho disponible */
     #st-misiones-container > *,
     #st-misiones-container .mision-card-gp{
         width:100%!important;
@@ -985,37 +993,72 @@ main,
         box-sizing:border-box!important;
     }
 
-    .mision-card-gp{
+    /* Tarjeta de misión */
+    #st-misiones-container .mision-card-gp{
+        display:flex!important;
+        flex-direction:column!important;
         overflow:hidden!important;
-        padding:14px!important;
+        padding:15px!important;
+        border-radius:16px!important;
     }
 
-    /* Evita que títulos largos empujen la tarjeta hacia afuera */
-    .mision-card-gp h4,
-    .mision-card-gp p,
-    .mision-card-gp span{
+    /* Encabezado: título a la izquierda y dificultad a la derecha */
+    #st-misiones-container .mision-card-gp > div:first-child{
+        display:flex!important;
+        justify-content:space-between!important;
+        align-items:flex-start!important;
+        gap:10px!important;
+        width:100%!important;
+        min-width:0!important;
+    }
+
+    /* Evita que textos largos rompan la tarjeta */
+    #st-misiones-container .mision-card-gp h4,
+    #st-misiones-container .mision-card-gp p,
+    #st-misiones-container .mision-card-gp span{
         max-width:100%!important;
         min-width:0!important;
         overflow-wrap:anywhere!important;
         word-break:normal!important;
     }
 
-    /* Zona de recompensa y botón */
-    .mision-card-gp .mision-reward{
+    #st-misiones-container .mision-card-gp h4{
+        font-size:.9rem!important;
+        line-height:1.35!important;
+        margin:0 0 5px 0!important;
+    }
+
+    #st-misiones-container .mision-card-gp p{
+        font-size:.7rem!important;
+        line-height:1.4!important;
+        margin:0!important;
+    }
+
+    /* Zona de recompensa */
+    #st-misiones-container .mision-card-gp .mision-reward{
         width:100%!important;
         max-width:100%!important;
         min-width:0!important;
         display:flex!important;
         align-items:center!important;
+        justify-content:space-between!important;
         gap:8px!important;
         flex-wrap:wrap!important;
+        margin-top:5px!important;
+        padding:8px!important;
+        box-sizing:border-box!important;
     }
 
-    .mision-card-gp .btn-entrenar{
+    /* Botón ENTRENAR compacto */
+    #st-misiones-container .mision-card-gp .btn-entrenar{
+        width:auto!important;
         max-width:100%!important;
-        min-width:0!important;
-        flex:1 1 150px!important;
+        min-width:115px!important;
+        min-height:42px!important;
+        flex:0 0 auto!important;
+        padding:9px 13px!important;
         white-space:nowrap!important;
+        text-align:center!important;
     }
 
     /* El encabezado del panel tampoco se sale */
@@ -1029,6 +1072,7 @@ main,
     #apartado-misiones .bg-slate-900{
         overflow:hidden!important;
     }
+
 
     /* Los datos inferiores también se acomodan sin quitar nada */
     #apartado-misiones > div:first-child{
